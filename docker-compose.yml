@@ -17,5 +17,15 @@ services:
       timeout: 5s
       retries: 10
 
+  redis:
+    image: redis:7-alpine
+    container_name: orbit-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - orbit_redis_data:/data
+
 volumes:
   orbit_postgres_data:
+  orbit_redis_data:
