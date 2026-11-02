@@ -70,7 +70,7 @@ The executable migration system is maintained by Alembic in:
 ../ai-agile-mangement-be/alembic/
 ```
 
-The SQL in `migrations/0001_initial_schema.sql` is a reference/manual equivalent for the initial schema. Use Alembic as the normal workflow so migration history remains tracked. The backend currently has two migrations: the initial Agile schema and the database-backed users table.
+The SQL files in `migrations/` are reference/manual equivalents for the backend Alembic revisions. Use Alembic as the normal workflow so migration history remains tracked. The backend migration chain currently includes the initial Agile schema, database-backed users, Scrum/RAG tables, and embedding-model metadata.
 
 From the backend folder:
 
@@ -111,6 +111,7 @@ alembic downgrade -1
 - `teams`: project delivery groups
 - `team_members`: member names, roles, initials, and availability
 - `users`: development login accounts with PBKDF2 password hashes
+- `knowledge_documents` and `knowledge_chunks`: indexed source documents, chunk text, and model-tagged embeddings for RAG
 
 The seed creates the Northstar platform project, Sprint 24, four delivery teams, eight members, four example stories, and two development login personas.
 
