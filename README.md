@@ -70,7 +70,11 @@ The executable migration system is maintained by Alembic in:
 ../ai-agile-mangement-be/alembic/
 ```
 
-The SQL files in `migrations/` are reference/manual equivalents for the backend Alembic revisions. Use Alembic as the normal workflow so migration history remains tracked. The backend migration chain currently includes the initial Agile schema, database-backed users, Scrum/RAG tables, and embedding-model metadata.
+The SQL files in `migrations/` are reference/manual equivalents for the backend Alembic revisions. Use Alembic as the normal workflow so migration history remains tracked. The backend migration chain currently includes the initial Agile schema, database-backed users, Scrum/RAG tables, embedding-model metadata, and pgvector similarity storage.
+
+The Docker PostgreSQL service uses `pgvector/pgvector:pg16`, which provides the `vector` extension. Revision `0007_pgvector_embeddings` changes RAG embeddings to 1536-dimensional pgvector values and creates a cosine HNSW index.
+
+Revision 0007 copies existing JSON embeddings into pgvector and refuses to migrate rows whose embeddings are not 1536-dimensional arrays. Back up the database before applying migrations and test the upgrade on a production-like copy. Re-index documents after changing embedding providers or models; retrieval only compares chunks created by the active model. In production, configure a semantic embedding provider and `AI_API_KEY`; the deterministic local hashed-token fallback is disabled.
 
 From the backend folder:
 
